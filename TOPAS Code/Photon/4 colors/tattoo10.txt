@@ -1,0 +1,393 @@
+
+#--------------------------------------------------------------------
+# Geometry Definition (Skin Phantom)
+#--------------------------------------------------------------------
+# Note: TransZ values position the layers consecutively starting from Z=0 downwards.
+
+# Upper SC (0 to 0.0085 mm)
+s:Ge/UpperSC/Type = "TsBox"
+s:Ge/UpperSC/Parent = "World"
+s:Ge/UpperSC/Material = "Skin_UpperSC"
+d:Ge/UpperSC/HLX = 0.5 cm
+d:Ge/UpperSC/HLY = 0.5 cm
+d:Ge/UpperSC/HLZ = 0.000425 cm
+d:Ge/UpperSC/TransZ = -0.000425 cm
+
+# Middle SC (0.0085 to 0.02125 mm)
+s:Ge/MiddleSC/Type = "TsBox"
+s:Ge/MiddleSC/Parent = "World"
+s:Ge/MiddleSC/Material = "Skin_MiddleSC"
+d:Ge/MiddleSC/HLX = 0.5 cm
+d:Ge/MiddleSC/HLY = 0.5 cm
+d:Ge/MiddleSC/HLZ = 0.0006375 cm
+d:Ge/MiddleSC/TransZ = -0.0014875 cm
+
+# Lower SC (0.02125 to 0.034 mm)
+s:Ge/LowerSC/Type = "TsBox"
+s:Ge/LowerSC/Parent = "World"
+s:Ge/LowerSC/Material = "Skin_LowerSC"
+d:Ge/LowerSC/HLX = 0.5 cm
+d:Ge/LowerSC/HLY = 0.5 cm
+d:Ge/LowerSC/HLZ = 0.0006375 cm
+d:Ge/LowerSC/TransZ = -0.0027625 cm
+
+# SG (0.034 to 0.042 mm)
+s:Ge/SG/Type = "TsBox"
+s:Ge/SG/Parent = "World"
+s:Ge/SG/Material = "Skin_Epidermis_109"
+d:Ge/SG/HLX = 0.5 cm
+d:Ge/SG/HLY = 0.5 cm
+d:Ge/SG/HLZ = 0.0004 cm
+d:Ge/SG/TransZ = -0.0038 cm
+
+# SS (0.042 to 0.092 mm)
+s:Ge/SS/Type = "TsBox"
+s:Ge/SS/Parent = "World"
+s:Ge/SS/Material = "Skin_Epidermis_109"
+d:Ge/SS/HLX = 0.5 cm
+d:Ge/SS/HLY = 0.5 cm
+d:Ge/SS/HLZ = 0.0025 cm
+d:Ge/SS/TransZ = -0.0067 cm
+
+# SB (0.092 to 0.1 mm)
+s:Ge/SB/Type = "TsBox"
+s:Ge/SB/Parent = "World"
+s:Ge/SB/Material = "Skin_Epidermis_109"
+d:Ge/SB/HLX = 0.5 cm
+d:Ge/SB/HLY = 0.5 cm
+d:Ge/SB/HLZ = 0.0004 cm
+d:Ge/SB/TransZ = -0.0096 cm
+
+# Papillary (0.1 to 0.5 mm)
+s:Ge/Papillary/Type = "TsBox"
+s:Ge/Papillary/Parent = "World"
+s:Ge/Papillary/Material = "Skin_Papillary"
+d:Ge/Papillary/HLX = 0.5 cm
+d:Ge/Papillary/HLY = 0.5 cm
+d:Ge/Papillary/HLZ = 0.02 cm
+d:Ge/Papillary/TransZ = -0.03 cm
+
+# Reticular Upper (0.5 to 1.25 mm)
+s:Ge/Reticular_Upper/Type = "TsBox"
+s:Ge/Reticular_Upper/Parent = "World"
+s:Ge/Reticular_Upper/Material = "Skin_Reticular"
+d:Ge/Reticular_Upper/HLX = 0.5 cm
+d:Ge/Reticular_Upper/HLY = 0.5 cm
+d:Ge/Reticular_Upper/HLZ = 0.0375 cm
+d:Ge/Reticular_Upper/TransZ = -0.0875 cm
+
+# Reticular Lower (1.55 to 2.4 mm)
+s:Ge/Reticular_Lower/Type = "TsBox"
+s:Ge/Reticular_Lower/Parent = "World"
+s:Ge/Reticular_Lower/Material = "Skin_Reticular"
+d:Ge/Reticular_Lower/HLX = 0.5 cm
+d:Ge/Reticular_Lower/HLY = 0.5 cm
+d:Ge/Reticular_Lower/HLZ = 0.0425 cm
+d:Ge/Reticular_Lower/TransZ = -0.1975 cm
+
+# Water Backscatter (Below 2.4 mm)
+s:Ge/WaterBackscatter/Type = "TsBox"
+s:Ge/WaterBackscatter/Parent = "World"
+s:Ge/WaterBackscatter/Material = "G4_WATER"
+d:Ge/WaterBackscatter/HLX = 0.5 cm
+d:Ge/WaterBackscatter/HLY = 0.5 cm
+d:Ge/WaterBackscatter/HLZ = 2.0 cm
+d:Ge/WaterBackscatter/TransZ = -2.24 cm
+
+#--------------------------------------------------------------------
+# Scoring
+#--------------------------------------------------------------------
+
+# Define a scoring volume in a parallel world overlaying the phantom geometry.
+# We will score the top 4 cm (Skin + part of the water).
+s:Ge/ScoringVolume/Type = "TsBox"
+s:Ge/ScoringVolume/Parent = "World"
+d:Ge/ScoringVolume/HLX = 0.5 cm
+d:Ge/ScoringVolume/HLY = 0.5 cm
+d:Ge/ScoringVolume/HLZ = 0.12 cm
+d:Ge/ScoringVolume/TransZ = -0.12 cm
+b:Ge/ScoringVolume/IsParallel = "True" # Use parallel world for scoring overlay
+b:Ge/ScoringVolume/Invisible = "True"
+
+# Score DoseToMedium - this scores the dose based on the actual material present (skin or tattooed skin)
+s:Sc/Dose/Quantity = "DoseToWater"
+s:Sc/Dose/Component = "ScoringVolume"
+s:Sc/Dose/OutputFile = "DoseDistribution_Photon_tattoo10_6MV.csv"
+s:Sc/Dose/IfOutputFileAlreadyExists = "Increment"
+s:Sc/Dose/OutputType = "CSV"
+# Define binning (High resolution in Z: 0.1 mm, coarse in X and Y: 2 mm)
+i:Sc/Dose/XBins = 10
+i:Sc/Dose/YBins = 10
+i:Sc/Dose/ZBins = 24
+
+# Graphics
+#s:Gr/ViewA/Type             = "OpenGL"
+#i:Gr/ViewA/WindowSizeX      = 1024
+#i:Gr/ViewA/WindowSizeY      = 768
+#b:Gr/ViewA/IncludeAxes      = "True"
+#u:Gr/ViewA/Zoom             = 2.
+
+
+# --- Tattoo Materials ---
+
+# Define the elemental components and fractions for the base skin composition
+sv:Shared/SkinComponents = 9 "Hydrogen" "Carbon" "Nitrogen" "Oxygen" "Sodium" "Phosphorus" "Sulfur" "Chlorine" "Potassium"
+uv:Shared/SkinFractions = 9 0.1 0.199 0.042 0.65 0.002 0.001 0.002 0.003 0.001
+
+# --- Layer-Specific Materials ---
+
+# Upper SC
+sv:Ma/Skin_UpperSC/Components = Shared/SkinComponents
+uv:Ma/Skin_UpperSC/Fractions = Shared/SkinFractions
+d:Ma/Skin_UpperSC/Density = 1.27 g/cm3
+
+# Middle SC
+sv:Ma/Skin_MiddleSC/Components = Shared/SkinComponents
+uv:Ma/Skin_MiddleSC/Fractions = Shared/SkinFractions
+d:Ma/Skin_MiddleSC/Density = 1.21 g/cm3
+
+# Lower SC
+sv:Ma/Skin_LowerSC/Components = Shared/SkinComponents
+uv:Ma/Skin_LowerSC/Fractions = Shared/SkinFractions
+d:Ma/Skin_LowerSC/Density = 1.135 g/cm3
+
+# Epidermis (SG, SS, SB)
+sv:Ma/Skin_Epidermis_109/Components = Shared/SkinComponents
+uv:Ma/Skin_Epidermis_109/Fractions = Shared/SkinFractions
+d:Ma/Skin_Epidermis_109/Density = 1.09 g/cm3
+
+# Papillary Dermis
+sv:Ma/Skin_Papillary/Components = Shared/SkinComponents
+uv:Ma/Skin_Papillary/Fractions = Shared/SkinFractions
+d:Ma/Skin_Papillary/Density = 1.07175 g/cm3
+
+# Reticular Dermis (Non-tattooed)
+sv:Ma/Skin_Reticular/Components = Shared/SkinComponents
+uv:Ma/Skin_Reticular/Fractions = Shared/SkinFractions
+d:Ma/Skin_Reticular/Density = 1.08092 g/cm3
+
+# --- Tattoo Materials ---
+
+# Tattoo Ink Pigment Brown (Normalized fractions based on provided ng/g data)
+s:Ma/TattooInkBrown/DefaultColor = "Black"
+sv:Ma/TattooInkBrown/Components = 14 "Aluminum" "Barium" "Cadmium" "Cobalt" "Chromium" "Copper" "Iron" "Mercury" "Manganese" "Nickel" "Lead" "Antimony" "Strontium" "Vanadium"
+uv:Ma/TattooInkBrown/Fractions = 14 0.0011782736 0.0002165746 3.8938615e-06 7.2255549e-05 0.0016521438 0.0029176118 0.9924728832 1.6383548e-06 0.0011085815 0.0001076374 9.1209140e-05 4.6187845e-05 4.2866334e-06 0.0001239874
+d:Ma/TattooInkBrown/Density = 7.87 g/cm3 # Assumed density of Iron (dominant component)
+
+# Tattoo Ink Pigment Orange (Normalized fractions based on provided ng/g data)
+s:Ma/TattooInkOrange/DefaultColor = "Orange"
+sv:Ma/TattooInkOrange/Components = 14 "Aluminum" "Barium" "Cadmium" "Cobalt" "Chromium" "Copper" "Iron" "Mercury" "Manganese" "Nickel" "Lead" "Antimony" "Strontium" "Vanadium"
+uv:Ma/TattooInkOrange/Fractions = 14 0.9644618417 2.73e-04 0.001577117395 1.38e-05 4.69e-04 0.01709535743 0.006858972823 0.0 2.53e-04 7.39e-05 0.007806235158 1.53e-04 1.71e-04 0.000793518186
+d:Ma/TattooInkOrange/Density = 2.7 g/cm3 # Aluminum-based density (dominant component)
+b:Ma/TattooInkOrange/NormalizeFractions = "True"
+
+
+# Tattoo Ink Pigment Black (Normalized fractions based on provided ng/g data)
+s:Ma/TattooInkBlack/DefaultColor = "Black"
+sv:Ma/TattooInkBlack/Components = 14 "Aluminum" "Barium" "Cadmium" "Cobalt" "Chromium" "Copper" "Iron" "Mercury" "Manganese" "Nickel" "Lead" "Antimony" "Strontium" "Vanadium"
+uv:Ma/TattooInkBlack/Fractions = 14 0.4051926496 7.36e-03 5.45e-04 4.56e-04 6.71e-02 0.2172418422 0.2778580117 4.72e-04 3.43e-03 3.05e-03 2.46e-03 3.01e-03 7.53e-03 4.27e-03
+d:Ma/TattooInkBlack/Density = 4.5 g/cm3 # Mixed metal density (Al, Cu, Fe dominant)
+b:Ma/TattooInkBlack/NormalizeFractions = "True"
+
+# --- Tattooed Reticular Dermis Materials (Skin + Tattoo Ink Mixtures) ---
+# Calculated based on 2.5 mg/cm^2 deposition in a 0.5 mm thick layer.
+# Concentrations: 0%, 25%, 50%, 75%, 81%, 87%, 93%, 100% tattoo ink
+
+# Brown Tattoo Combinations
+b:Ma/TattooedBrownReticularDermis0/BuildFromMaterials = "True"
+sv:Ma/TattooedBrownReticularDermis0/Components = 2 "Skin_Reticular" "TattooInkBrown"
+uv:Ma/TattooedBrownReticularDermis0/Fractions = 2 1.00 0
+d:Ma/TattooedBrownReticularDermis0/Density = 1.08092 g/cm3
+
+b:Ma/TattooedBrownReticularDermis5/BuildFromMaterials = "True"
+sv:Ma/TattooedBrownReticularDermis5/Components = 2 "Skin_Reticular" "TattooInkBrown"
+uv:Ma/TattooedBrownReticularDermis5/Fractions = 2 0.95 0.05
+d:Ma/TattooedBrownReticularDermis5/Density = 1.29037 g/cm3
+
+b:Ma/TattooedBrownReticularDermis10/BuildFromMaterials = "True"
+sv:Ma/TattooedBrownReticularDermis10/Components = 2 "Skin_Reticular" "TattooInkBrown"
+uv:Ma/TattooedBrownReticularDermis10/Fractions = 2 0.90 0.10
+d:Ma/TattooedBrownReticularDermis10/Density = 1.49982 g/cm3
+
+b:Ma/TattooedBrownReticularDermis25/BuildFromMaterials = "True"
+sv:Ma/TattooedBrownReticularDermis25/Components = 2 "Skin_Reticular" "TattooInkBrown"
+uv:Ma/TattooedBrownReticularDermis25/Fractions = 2 0.75 0.25
+d:Ma/TattooedBrownReticularDermis25/Density = 2.12819 g/cm3
+
+b:Ma/TattooedBrownReticularDermis50/BuildFromMaterials = "True"
+sv:Ma/TattooedBrownReticularDermis50/Components = 2 "Skin_Reticular" "TattooInkBrown"
+uv:Ma/TattooedBrownReticularDermis50/Fractions = 2 0.50 0.50
+d:Ma/TattooedBrownReticularDermis50/Density = 3.17546 g/cm3
+
+b:Ma/TattooedBrownReticularDermis75/BuildFromMaterials = "True"
+sv:Ma/TattooedBrownReticularDermis75/Components = 2 "Skin_Reticular" "TattooInkBrown"
+uv:Ma/TattooedBrownReticularDermis75/Fractions = 2 0.25 0.75
+d:Ma/TattooedBrownReticularDermis75/Density = 4.22273 g/cm3
+
+b:Ma/TattooedBrownReticularDermis100/BuildFromMaterials = "True"
+sv:Ma/TattooedBrownReticularDermis100/Components = 2 "Skin_Reticular" "TattooInkBrown"
+uv:Ma/TattooedBrownReticularDermis100/Fractions = 2 0.0 1.00
+d:Ma/TattooedBrownReticularDermis100/Density = 5.27 g/cm3
+
+# Orange Tattoo Combinations
+b:Ma/TattooedOrangeReticularDermis0/BuildFromMaterials = "True"
+sv:Ma/TattooedOrangeReticularDermis0/Components = 2 "Skin_Reticular" "TattooInkOrange"
+uv:Ma/TattooedOrangeReticularDermis0/Fractions = 2 1.0 0.0
+d:Ma/TattooedOrangeReticularDermis0/Density = 1.08092 g/cm3
+
+b:Ma/TattooedOrangeReticularDermis5/BuildFromMaterials = "True"
+sv:Ma/TattooedOrangeReticularDermis5/Components = 2 "Skin_Reticular" "TattooInkOrange"
+uv:Ma/TattooedOrangeReticularDermis5/Fractions = 2 0.95 0.05
+d:Ma/TattooedOrangeReticularDermis5/Density = 1.14787 g/cm3
+
+b:Ma/TattooedOrangeReticularDermis10/BuildFromMaterials = "True"
+sv:Ma/TattooedOrangeReticularDermis10/Components = 2 "Skin_Reticular" "TattooInkOrange"
+uv:Ma/TattooedOrangeReticularDermis10/Fractions = 2 0.90 0.10
+d:Ma/TattooedOrangeReticularDermis10/Density = 1.21482 g/cm3
+
+b:Ma/TattooedOrangeReticularDermis25/BuildFromMaterials = "True"
+sv:Ma/TattooedOrangeReticularDermis25/Components = 2 "Skin_Reticular" "TattooInkOrange"
+uv:Ma/TattooedOrangeReticularDermis25/Fractions = 2 0.75 0.25
+d:Ma/TattooedOrangeReticularDermis25/Density = 1.41569 g/cm3
+
+b:Ma/TattooedOrangeReticularDermis50/BuildFromMaterials = "True"
+sv:Ma/TattooedOrangeReticularDermis50/Components = 2 "Skin_Reticular" "TattooInkOrange"
+uv:Ma/TattooedOrangeReticularDermis50/Fractions = 2 0.50 0.50
+d:Ma/TattooedOrangeReticularDermis50/Density = 1.75046 g/cm3
+
+b:Ma/TattooedOrangeReticularDermis75/BuildFromMaterials = "True"
+sv:Ma/TattooedOrangeReticularDermis75/Components = 2 "Skin_Reticular" "TattooInkOrange"
+uv:Ma/TattooedOrangeReticularDermis75/Fractions = 2 0.25 0.75
+d:Ma/TattooedOrangeReticularDermis75/Density = 2.08523 g/cm3
+
+b:Ma/TattooedOrangeReticularDermis100/BuildFromMaterials = "True"
+sv:Ma/TattooedOrangeReticularDermis100/Components = 2 "Skin_Reticular" "TattooInkOrange"
+uv:Ma/TattooedOrangeReticularDermis100/Fractions = 2 0.0 1.0
+d:Ma/TattooedOrangeReticularDermis100/Density = 2.42 g/cm3
+
+# Black Tattoo Combinations
+b:Ma/TattooedBlackReticularDermis0/BuildFromMaterials = "True"
+sv:Ma/TattooedBlackReticularDermis0/Components = 2 "Skin_Reticular" "TattooInkBlack"
+uv:Ma/TattooedBlackReticularDermis0/Fractions = 2 1.0 0.0
+d:Ma/TattooedBlackReticularDermis0/Density = 1.08092 g/cm3
+
+b:Ma/TattooedBlackReticularDermis5/BuildFromMaterials = "True"
+sv:Ma/TattooedBlackReticularDermis5/Components = 2 "Skin_Reticular" "TattooInkBlack"
+uv:Ma/TattooedBlackReticularDermis5/Fractions = 2 0.95 0.05
+d:Ma/TattooedBlackReticularDermis5/Density = 1.11687 g/cm3
+
+b:Ma/TattooedBlackReticularDermis10/BuildFromMaterials = "True"
+sv:Ma/TattooedBlackReticularDermis10/Components = 2 "Skin_Reticular" "TattooInkBlack"
+uv:Ma/TattooedBlackReticularDermis10/Fractions = 2 0.90 0.10
+d:Ma/TattooedBlackReticularDermis10/Density = 1.15282 g/cm3
+
+b:Ma/TattooedBlackReticularDermis25/BuildFromMaterials = "True"
+sv:Ma/TattooedBlackReticularDermis25/Components = 2 "Skin_Reticular" "TattooInkBlack"
+uv:Ma/TattooedBlackReticularDermis25/Fractions = 2 0.75 0.25
+d:Ma/TattooedBlackReticularDermis25/Density = 1.26069 g/cm3
+
+b:Ma/TattooedBlackReticularDermis50/BuildFromMaterials = "True"
+sv:Ma/TattooedBlackReticularDermis50/Components = 2 "Skin_Reticular" "TattooInkBlack"
+uv:Ma/TattooedBlackReticularDermis50/Fractions = 2 0.50 0.50
+d:Ma/TattooedBlackReticularDermis50/Density = 1.44046 g/cm3
+
+b:Ma/TattooedBlackReticularDermis75/BuildFromMaterials = "True"
+sv:Ma/TattooedBlackReticularDermis75/Components = 2 "Skin_Reticular" "TattooInkBlack"
+uv:Ma/TattooedBlackReticularDermis75/Fractions = 2 0.25 0.75
+d:Ma/TattooedBlackReticularDermis75/Density = 1.62023 g/cm3
+
+b:Ma/TattooedBlackReticularDermis100/BuildFromMaterials = "True"
+sv:Ma/TattooedBlackReticularDermis100/Components = 2 "Skin_Reticular" "TattooInkBlack"
+uv:Ma/TattooedBlackReticularDermis100/Fractions = 2 0.0 1.0
+d:Ma/TattooedBlackReticularDermis100/Density = 1.8 g/cm3
+
+
+
+#--------------------------------------------------------------------
+# Overall Control
+#--------------------------------------------------------------------
+i:Ts/NumberOfThreads = 0 # Use all available threads
+s:Ge/World/Material = "Air"
+d:Ge/World/HLX = 15. cm
+d:Ge/World/HLY = 15. cm
+d:Ge/World/HLZ = 110. cm
+
+#--------------------------------------------------------------------
+# Beam Source (6 MV Photons)
+#--------------------------------------------------------------------
+
+s:Ge/BeamPosition/Type = "Group"
+s:Ge/BeamPosition/Parent = "World"
+d:Ge/BeamPosition/TransZ = 100 cm # SSD 100 cm
+d:Ge/BeamPosition/RotX = 180. deg # Beam pointing down (-Z)
+
+s:So/ElectronBeam/Type = "Beam"
+s:So/ElectronBeam/Component = "BeamPosition"
+s:So/ElectronBeam/BeamParticle = "gamma"
+d:So/ElectronBeam/BeamEnergy = 6.51 MeV
+u:So/ElectronBeam/BeamEnergySpread = 4.2
+# Square uniform field (10x10 cm)
+s:So/ElectronBeam/BeamPositionDistribution = "Flat"
+s:So/ElectronBeam/BeamPositionCutoffShape = "Rectangle"
+d:So/ElectronBeam/BeamPositionCutoffX = 1.0 cm
+d:So/ElectronBeam/BeamPositionCutoffY = 1.0 cm
+# Assuming parallel beam for this idealized simulation
+s:So/ElectronBeam/BeamAngularDistribution = "None"
+
+i:So/ElectronBeam/NumberOfHistoriesInRun = 10000000
+i:Ts/ShowHistoryCountAtInterval = 50000
+
+#--------------------------------------------------------------------
+# Physics List
+#--------------------------------------------------------------------
+s:Ph/Default/Type = "Geant4_Modular"
+# Using Standard EM physics for better stability
+sv:Ph/Default/Modules = 6 "g4em-livermore" "g4h-phy_QGSP_BIC_HP" "g4decay" "g4ion-binarycascade" "g4h-elastic_HP" "g4stopping"
+# Set low production cuts (range cuts) to accurately model interactions in the thin layers and high-Z ink
+# The thinnest layer is 0.0085 mm. Setting cut to 0.001 mm (1 micron).
+d:Ph/Default/CutForAllParticles = 0.001 mm
+
+
+# Reticular Tattooed Brown (1.25 to 1.55 mm) - Top-left square
+s:Ge/Reticular_Tattooed_Brown/Type = "TsBox"
+s:Ge/Reticular_Tattooed_Brown/Parent = "World"
+s:Ge/Reticular_Tattooed_Brown/Material = "TattooedBrownReticularDermis10"
+d:Ge/Reticular_Tattooed_Brown/HLX = 0.25 cm
+d:Ge/Reticular_Tattooed_Brown/HLY = 0.25 cm
+d:Ge/Reticular_Tattooed_Brown/HLZ = 0.015 cm # 0.3 mm thickness
+d:Ge/Reticular_Tattooed_Brown/TransX = -0.25 cm
+d:Ge/Reticular_Tattooed_Brown/TransY = 0.25 cm
+d:Ge/Reticular_Tattooed_Brown/TransZ = -0.14 cm
+
+# Reticular Tattooed Orange (1.25 to 1.55 mm) - Top-right square
+s:Ge/Reticular_Tattooed_Orange/Type = "TsBox"
+s:Ge/Reticular_Tattooed_Orange/Parent = "World"
+s:Ge/Reticular_Tattooed_Orange/Material = "TattooedOrangeReticularDermis10"
+d:Ge/Reticular_Tattooed_Orange/HLX = 0.25 cm
+d:Ge/Reticular_Tattooed_Orange/HLY = 0.25 cm
+d:Ge/Reticular_Tattooed_Orange/HLZ = 0.015 cm # 0.3 mm thickness
+d:Ge/Reticular_Tattooed_Orange/TransX = 0.25 cm
+d:Ge/Reticular_Tattooed_Orange/TransY = 0.25 cm
+d:Ge/Reticular_Tattooed_Orange/TransZ = -0.14 cm
+
+# Reticular Tattooed Black (1.25 to 1.55 mm) - Bottom-left square
+s:Ge/Reticular_Tattooed_Black/Type = "TsBox"
+s:Ge/Reticular_Tattooed_Black/Parent = "World"
+s:Ge/Reticular_Tattooed_Black/Material = "TattooedBlackReticularDermis10"
+d:Ge/Reticular_Tattooed_Black/HLX = 0.25 cm
+d:Ge/Reticular_Tattooed_Black/HLY = 0.25 cm
+d:Ge/Reticular_Tattooed_Black/HLZ = 0.015 cm # 0.3 mm thickness
+d:Ge/Reticular_Tattooed_Black/TransX = -0.25 cm
+d:Ge/Reticular_Tattooed_Black/TransY = -0.25 cm
+d:Ge/Reticular_Tattooed_Black/TransZ = -0.14 cm
+
+# Reticular Tattooed Skin (1.25 to 1.55 mm) - Bottom-right square
+s:Ge/Reticular_Tattooed_Skin/Type = "TsBox"
+s:Ge/Reticular_Tattooed_Skin/Parent = "World"
+s:Ge/Reticular_Tattooed_Skin/Material = "Skin_Reticular"
+d:Ge/Reticular_Tattooed_Skin/HLX = 0.25 cm
+d:Ge/Reticular_Tattooed_Skin/HLY = 0.25 cm
+d:Ge/Reticular_Tattooed_Skin/HLZ = 0.015 cm # 0.3 mm thickness
+d:Ge/Reticular_Tattooed_Skin/TransX = 0.25 cm
+d:Ge/Reticular_Tattooed_Skin/TransY = -0.25 cm
+d:Ge/Reticular_Tattooed_Skin/TransZ = -0.14 cm
